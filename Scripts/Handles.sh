@@ -42,3 +42,11 @@ FIX "natmapt" "$NATMAPT_FILE" sed -i "s/network/services/g" "$NATMAPT_FILE"
 #修改tailscale菜单位置
 TAILSCALE_FILE="$FEEDS_PATH/luci/applications/luci-app-tailscale-community/root/usr/share/luci/menu.d/luci-app-tailscale-community.json"
 FIX "tailscale" "$TAILSCALE_FILE" sed -i 's#"admin/vpn/tailscale"#"admin/services/tailscale"#g' "$TAILSCALE_FILE"
+
+#修改athena-led菜单位置：从admin/control移到admin/system，并移除已空的admin/control分类
+ATHENA_LED_FILE="$PACKAGE_PATH/emortal/luci-app-athena-led/root/usr/share/luci/menu.d/luci-app-athena-led.json"
+FIX "athena-led" "$ATHENA_LED_FILE" sed -i -e '/^\t"admin\/control": {/,/^\t},/d' -e 's#"admin/control/athena_led"#"admin/system/athena_led"#g' "$ATHENA_LED_FILE"
+
+#修改samba4菜单位置
+SAMBA4_FILE="$FEEDS_PATH/luci/applications/luci-app-samba4/root/usr/share/luci/menu.d/luci-app-samba4.json"
+FIX "samba4" "$SAMBA4_FILE" sed -i 's#"admin/nas/samba4"#"admin/services/samba4"#g' "$SAMBA4_FILE"
