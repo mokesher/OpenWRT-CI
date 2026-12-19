@@ -38,3 +38,7 @@ FIX "theme-aurora" "$AURORA_PATH" find "$AURORA_PATH" -type f -name '*.template'
 #修改natmapt菜单位置
 NATMAPT_FILE="$PACKAGE_PATH/luci-app-natmapt/root/usr/share/luci/menu.d/luci-app-natmap.json"
 FIX "natmapt" "$NATMAPT_FILE" sed -i "s/network/services/g" "$NATMAPT_FILE"
+
+#修改tailscale菜单位置
+TAILSCALE_FILE="$FEEDS_PATH/luci/applications/luci-app-tailscale-community/root/usr/share/luci/menu.d/luci-app-tailscale-community.json"
+FIX "tailscale" "$TAILSCALE_FILE" sed -i 's#"admin/vpn/tailscale"#"admin/services/tailscale"#g' "$TAILSCALE_FILE"
